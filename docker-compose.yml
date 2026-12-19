@@ -1,0 +1,19 @@
+# Self-hosted Hindsight on a laptop, no API keys. Needs Ollama on the host with:
+#   ollama pull qwen3:4b-instruct && ollama pull nomic-embed-text
+services:
+  hindsight:
+    image: images.hindsight.ai/hindsight:latest-slim
+    ports: ["127.0.0.1:8899:8888", "127.0.0.1:9999:9999"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      HINDSIGHT_API_LLM_PROVIDER: ollama
+      HINDSIGHT_API_LLM_BASE_URL: http://host.docker.internal:11434/v1
+      HINDSIGHT_API_LLM_MODEL: qwen3:4b-instruct
+      HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: http://host.docker.internal:11434/v1
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: ollama
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: nomic-embed-text
+      HINDSIGHT_API_RERANKER_PROVIDER: rrf
+    volumes: ["hindsight-data:/home/hindsight/.pg0"]
+volumes:
+  hindsight-data:

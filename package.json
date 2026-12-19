@@ -1,0 +1,17 @@
+{
+  "name": "precedent",
+  "version": "1.0.0",
+  "description": "An accounts-payable agent that earns its autonomy from the rulings people make, using Hindsight as its only memory.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "dev": "node --watch --env-file-if-exists=.env src/server.ts",
+    "replay": "node --env-file-if-exists=.env src/replay.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "@vectorize-io/hindsight-client": "^1.3.3" },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

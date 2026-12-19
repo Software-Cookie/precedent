@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precedent: the accounts-payable agent that earns its autonomy</title>
+<meta name="description" content="An accounts-payable agent that learns from each ruling a controller makes, and acts alone only when precedents agree.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3b5c'/%3E%3Cpath d='M9 25V7h8a6 6 0 0 1 0 12H9' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1d3b5c"/><path d="M10 25V8h7a5.5 5.5 0 0 1 0 11h-7" fill="none" stroke="#fff" stroke-width="3"/></svg><b>Precedent</b><span>Kaveri Foods, accounts payable</span></div>
+  <div class="tools">
+    <label class="switch"><input type="checkbox" id="memory" checked><i></i><span>Hindsight memory</span></label>
+    <button id="restart" class="quiet" title="Clears the desk. The memory bank is left alone.">Restart desk, keep memory</button>
+    <button id="forget" class="quiet" title="Deletes the memory bank">Erase memory</button>
+  </div>
+</header>
+
+<section class="curve" aria-label="How much the person had to do each week">
+  <div class="lead"><p id="headline"></p></div>
+  <div id="weeks" class="weeks"></div>
+</section>
+
+<main>
+  <nav aria-label="Invoices"><div id="queue"></div></nav>
+  <article id="case" tabindex="-1"></article>
+  <aside aria-label="Memory calls">
+    <h2>Hindsight calls</h2>
+    <p class="bank" id="bank"></p>
+    <ol id="calls"></ol>
+  </aside>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
